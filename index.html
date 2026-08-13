@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>买家在问什么，就是需求在哪 — Aumuca 猫梳 QA 需求洞察</title>
+<style>
+  :root { --bg:#0a0a0a; --panel:#141414; --panel2:#1a1a1a; --line:#262626;
+    --orange:#f97316; --orange-d:#ea580c; --orange-l:#fb923c; --yellow:#fde047;
+    --text:#e2e8f0; --muted:#a3a3a3; --dim:#737373; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,'PingFang SC','Hiragino Sans GB',sans-serif; line-height:1.75; padding:0 0 60px; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 24px; }
+  header { padding:48px 0 28px; border-bottom:1px solid var(--line); margin-bottom:32px; }
+  .kicker { color:var(--orange); font-size:13px; letter-spacing:2px; margin-bottom:12px; }
+  h1 { font-size:30px; font-weight:800; line-height:1.3; color:#fff; }
+  .meta { color:var(--dim); font-size:13px; margin-top:14px; }
+  .product-box { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px 28px; margin-bottom:36px; }
+  .product-box h2 { font-size:17px; color:#fff; margin-bottom:16px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
+  .kpi { background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .kpi .num { font-size:24px; font-weight:800; color:var(--orange-l); }
+  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:2px; }
+  h2.section { font-size:20px; color:#fff; margin:40px 0 18px; padding-left:14px; border-left:4px solid var(--orange); }
+  .qa-card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px 28px; margin-bottom:20px; }
+  .qa-head { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+  .qa-num { color:var(--orange); font-weight:800; font-size:15px; flex-shrink:0; }
+  .qa-head h3 { font-size:16px; color:#fff; flex:1; }
+  .tag { font-size:12px; padding:3px 12px; border-radius:20px; border:1px solid; white-space:nowrap; }
+  .label { font-size:12px; color:var(--dim); margin:10px 0 6px; letter-spacing:1px; }
+  .answer { font-size:14px; color:var(--text); }
+  blockquote { border-left:3px solid var(--orange); background:var(--panel2); padding:10px 16px; margin:12px 0; font-size:13px; color:var(--orange-l); border-radius:0 8px 8px 0; }
+  .insight-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0; }
+  .insight-item { background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .i-label { display:block; font-size:11px; color:var(--dim); margin-bottom:4px; }
+  .i-val { font-size:13px; color:var(--text); }
+  .action { font-size:13px; color:var(--yellow); background:rgba(253,224,71,0.06); border:1px solid rgba(253,224,71,0.2); border-radius:8px; padding:10px 14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:7px 16px; font-size:13px; color:var(--muted); }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:18px; font-size:12px; color:var(--dim); }
+  @media (max-width:768px) { .insight-grid { grid-template-columns:1fr; } h1 { font-size:22px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">AMAZON QA · 需求洞察</div>
+    <h1>买家在问什么，就是需求在哪</h1>
+    <p class="meta">Aumuca 猫梳 QA 需求洞察 · 抓取 2026-08-13 · 数据源：商品页 Alexa 问答组件 + 卖家精灵</p>
+  </header>
+
+  <div class="product-box">
+    <h2>Aumuca Cat Brush for Shedding, Cat Brushes for Indoor Cats</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="num">22</div><div class="lbl">QA 总数</div></div>
+      <div class="kpi"><div class="num">4.4★</div><div class="lbl">37,780 评价</div></div>
+      <div class="kpi"><div class="num">$14.99</div><div class="lbl">售价</div></div>
+      <div class="kpi"><div class="num">#333</div><div class="lbl">宠物用品 BSR</div></div>
+      <div class="kpi"><div class="num">#1</div><div class="lbl">Cat Shedding Tools（类目第1）</div></div>
+    </div>
+  </div>
+
+  <h2 class="section">已抓取问答与需求洞察</h2>
+  
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-num">01</span><h3>Can it be used on rabbits?（能用在兔子身上吗？）</h3><span class="tag" style="color:#f97316;border-color:#f97316">适用性</span></div>
+      <div class="qa-body">
+        <p class="label">AI 回答要点</p>
+        <p class="answer">可以。有买家反馈：「我们用在自家猫和荷兰侏儒兔身上，很喜欢，毛发会困在刷子里，按按钮才释放。」注意：兔子皮肤敏感，建议轻压、短时间试用，先观察反应，拿不准可咨询兽医。</p>
+        <blockquote>买家原话：We use it on our domestic house cats and our Holland Lop bunny. We love this brush because it traps the hair until you push the button to release it.</blockquote>
+        <div class="insight-grid">
+          <div class="insight-item"><span class="i-label">表面问题</span><span class="i-val">能用在兔子身上吗</span></div>
+          <div class="insight-item"><span class="i-label">深层需求</span><span class="i-val">多宠物家庭想一刷多用（猫+兔）</span></div>
+          <div class="insight-item"><span class="i-label">本质差异</span><span class="i-val">适用性顾虑，怕伤小动物</span></div>
+        </div>
+        <p class="action">▶ 卖家动作建议：主图/五点加「猫狗兔通用」卖点；A+ 放多宠物使用场景图</p>
+      </div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-num">02</span><h3>Does it work on short-haired cats?（对短毛猫有效吗？）</h3><span class="tag" style="color:#fb923c;border-color:#fb923c">效果预期</span></div>
+      <div class="qa-body">
+        <p class="label">AI 回答要点</p>
+        <p class="answer">有效但效果分情况。短毛到中毛猫反应好，尤其换毛期掉毛多的短毛猫；俄罗斯蓝猫、德文卷毛猫这类毛稀的短毛猫去毛效果不明显。买家建议：短毛要更轻柔地刷，每周 2-3 次。</p>
+        <blockquote>买家原话：You can use the brush on a short haired cat if you do it more gently than you would on other cats.</blockquote>
+        <div class="insight-grid">
+          <div class="insight-item"><span class="i-label">表面问题</span><span class="i-val">对短毛猫有效吗</span></div>
+          <div class="insight-item"><span class="i-label">深层需求</span><span class="i-val">短毛猫掉毛困扰，想控制换毛期浮毛</span></div>
+          <div class="insight-item"><span class="i-label">本质差异</span><span class="i-val">效果预期管理</span></div>
+        </div>
+        <p class="action">▶ 卖家动作建议：五点写清适用毛长类型；主图对比图（长毛 vs 短毛效果）管理预期</p>
+      </div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-num">03</span><h3>Is it easy to hold?（好握吗？）</h3><span class="tag" style="color:#fde047;border-color:#fde047">便利性</span></div>
+      <div class="qa-body">
+        <p class="label">AI 回答要点</p>
+        <p class="answer">好握。人体工学手柄 + 仅 5.6 盎司轻量 + 配重均衡，买家说长时间刷不累手，有位买家 15 分钟内刷完三只猫。</p>
+        <blockquote>买家原话：One customer notes being able to brush all three of their cats in under 15 minutes.</blockquote>
+        <div class="insight-grid">
+          <div class="insight-item"><span class="i-label">表面问题</span><span class="i-val">好握吗</span></div>
+          <div class="insight-item"><span class="i-label">深层需求</span><span class="i-val">长时间使用不想手累</span></div>
+          <div class="insight-item"><span class="i-label">本质差异</span><span class="i-val">人体工学与舒适度</span></div>
+        </div>
+        <p class="action">▶ 卖家动作建议：强调人体工学手柄 + 轻量；买家「15分钟刷三只猫」可作信任背书</p>
+      </div>
+    </div>
+
+  <h2 class="section">其余买家高频问题（QA 方向）</h2>
+  <div class="chips"><span class="chip">Does it help with matted fur?（对打结的毛有效吗）</span><span class="chip">Is this brush self-cleaning?（是自清洁的吗）</span><span class="chip">Is it suitable for my cat?（适合我的猫吗）</span><span class="chip">Is it suitable for my dog?（适合我的狗吗）</span><span class="chip">Will this hurt my pet&#x27;s skin?（会伤宠物皮肤吗）</span><span class="chip">How to return the item?（怎么退货）</span></div>
+
+  <footer>
+    报告由 amazon-qa-extraction skill 生成 · 署名 Wynona · 方法论：表面问题 → 深层需求 → 本质差异<br>
+    author_url: https://dinzee.ai/creator/cmqt5jvjs0061l13uf4qre9pg
+  </footer>
+</div>
+</body>
+</html>
